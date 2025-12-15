@@ -1,0 +1,172 @@
+/* ============================================
+   Component-based CSS Organization
+   Maintains exact same design, better structure
+   ============================================ */
+
+/* === COMPONENT: Buttons === */
+.btn{
+  appearance:none; border:1px solid var(--border); background:transparent; color:var(--ink);
+  border-radius:10px; padding:10px 14px; font-weight:800; cursor:pointer
+}
+.btn.primary{background:var(--brand); color:#0b0f1a; border-color:transparent}
+.btn.primary:hover{background:var(--brand-600)}
+.btn:hover{border-color:#31405a}
+.btn.outline{background:transparent;border-color:#34455f}
+header .btn{ border-color:#2a3a5a; }
+header .btn:hover{ border-color:#3a4c73; }
+
+/* === COMPONENT: Pills/Badges === */
+.pill{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;font-size:11.5px;border:1px solid var(--border);
+  font-weight:900; letter-spacing:.06em; text-transform:uppercase; background:#0b1220; color:#c8d2f0
+}
+.pill.success{background:rgba(52,211,153,.10);color:#34d399;border-color:rgba(52,211,153,.35)}
+.pill.warn{background:rgba(245,158,11,.10);color:#f59e0b;border-color:rgba(245,158,11,.35)}
+.pill.error{background:rgba(239,68,68,.10);color:#ef4444;border-color:rgba(239,68,68,.35)}
+
+/* === COMPONENT: Form Fields === */
+.field{display:grid;gap:6px}
+label{font-size:13px;font-weight:800;letter-spacing:.02em;color:#dfe6ff}
+.hint{font-size:12px;color:var(--muted)}
+.fields{display:grid;gap:12px}
+.row-2{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+@media (max-width:720px){.row-2{grid-template-columns:1fr}}
+
+/* === COMPONENT: Inputs & Selects === */
+input[type="number"],input[type="text"],input[type="date"],select{
+  background: var(--field-bg);
+  color: var(--ink);
+  border: 1px solid var(--field-border);
+  border-radius: 12px;
+  padding: 12px 12px;
+  height: 44px;
+  outline: none;
+  transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+input[type="number"]:hover,
+input[type="text"]:hover,
+input[type="date"]:hover,
+select:hover{
+  background: var(--field-bg-hover);
+  border-color: var(--border);
+}
+input[type="number"]:focus,
+input[type="text"]:focus,
+input[type="date"]:focus,
+select:focus{
+  border-color: var(--field-focus);
+  box-shadow: 0 0 0 3px rgba(110,140,255,.20);
+}
+input::placeholder{ color:#7d89a3; }
+
+/* Select styling */
+select{
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  padding-right: 36px;
+  background-image:
+    url("data:image/svg+xml;utf8,\
+      <svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239fb0d8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>\
+        <polyline points='6 9 12 15 18 9'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 14px;
+}
+select::-ms-expand{ display:none; }
+@supports (-moz-appearance:none){
+  select{ padding-right: 40px; }
+}
+
+/* Date input styling */
+input[type="date"]{
+  color: var(--ink) !important;
+  -webkit-text-fill-color: var(--ink) !important;
+  caret-color: var(--ink);
+}
+input[type="date"]::-webkit-datetime-edit,
+input[type="date"]::-webkit-datetime-edit-text,
+input[type="date"]::-webkit-datetime-edit-month-field,
+input[type="date"]::-webkit-datetime-edit-day-field,
+input[type="date"]::-webkit-datetime-edit-year-field{
+  color: var(--ink) !important;
+}
+
+/* === COMPONENT: Panels/Cards === */
+.panel{
+  background:linear-gradient(180deg,#0f172a,#0c1426);
+  border:1px solid var(--border); border-radius:16px; box-shadow:var(--shadow); align-self:start
+}
+.panel .content{padding:24px}
+.right-card{border-radius:14px}
+.summary{position:sticky;top:86px}
+
+/* === COMPONENT: Accordion/Details === */
+details.panel > summary{
+  list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between;
+  gap:12px; padding:18px 0; line-height:1.25; font-weight:900; color:#f1f4ff
+}
+details.panel summary::-webkit-details-marker{display:none}
+details.panel.right-card .content{
+  padding: 18px 22px;
+}
+aside[aria-label="Readiness Summary"] details.panel.right-card > summary{
+  padding: 20px 28px !important;
+}
+aside[aria-label="Readiness Summary"] details.panel.right-card .content{
+  padding: 22px 28px 24px !important;
+}
+aside[aria-label="Readiness Summary"] details.panel.right-card + details.panel.right-card{
+  margin-top: 12px;
+}
+
+/* === COMPONENT: Criteria Lists === */
+.criteria-list{display:grid;gap:14px}
+.criteria-item{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  border:1px solid var(--border); border-radius:12px; padding:16px 18px;
+  background:linear-gradient(180deg,#0e1628,#0a1222)
+}
+.criteria-item span{color:#d6def7}
+#counts-O1A,#counts-EB1A,#counts-EB2NIW,#counts-H1B{font-weight:800;color:#9fb0d8}
+
+/* === COMPONENT: Sections === */
+.section + .section{margin-top:18px}
+.section h2{
+  font-size:12.5px; margin:0 0 8px 0; letter-spacing:.14em; text-transform:uppercase; color:#bfc9ff; font-weight:900
+}
+.section p.desc{margin:0 0 12px 0;color:var(--muted);font-size:13px}
+
+/* === COMPONENT: Hero Stats === */
+.hero-stat{
+  display:flex; align-items:center; gap:12px; padding:10px 12px;
+  background:linear-gradient(180deg,#0f172a,#0c1426); border:1px solid var(--border);
+  border-radius:12px; box-shadow:0 8px 28px rgba(0,0,0,.28)
+}
+.hero-dot{width:10px;height:10px;border-radius:999px;background:var(--brand); box-shadow:0 0 16px rgba(110,140,255,.65)}
+.hero-stat strong{font-size:14px; color:#e9edff}
+.hero-stat span{font-size:12px;color:var(--muted)}
+
+/* === COMPONENT: Button Groups === */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap}
+.side-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+/* === COMPONENT: Loading States === */
+.loading {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--border);
+  border-top-color: var(--brand);
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.ai-probability {
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--brand);
+}
+

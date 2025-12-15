@@ -1,0 +1,250 @@
+/* ============================================
+   VisaBridge - Base Styles & Theme
+   Modular CSS Architecture
+   ============================================ */
+
+/* === THEME: CSS Variables === */
+:root{
+  /* Dark theme inspired by Lighthouse HQ */
+  --bg:#0b1220;            /* page background */
+  --panel:#0f172a;         /* cards/panels */
+  --panel-2:#0c1426;       /* hero gradient stop */
+  --ink:#e6eaf5;           /* primary text */
+  --muted:#95a0b8;         /* secondary text */
+  --border:#1e293b;        /* subtle borders */
+  --brand:#6e8cff;         /* primary accent (indigo-ish) */
+  --brand-600:#5a76ff;
+  --brand-700:#4a62e5;
+  --success:#34d399;
+  --warn:#f59e0b;
+  --error:#ef4444;
+  --radius:14px;
+  --shadow:0 12px 40px rgba(0,0,0,.35);
+  
+  /* Enhanced theme variables */
+  --ink:#e8ecff;              /* primary text (softer white) */
+  --muted:#9aa6c6;            /* secondary text */
+  --border:#22314d;           /* subtle border */
+  --field-bg:#0c1527;         /* inputs/select background */
+  --field-bg-hover:#0e1a31;
+  --field-border:#20304b;
+  --field-focus:#6e8cff;      /* focus ring/brand accent */
+}
+
+/* === BASE: Reset & Typography === */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+}
+a{color:var(--brand); text-decoration:none}
+a:focus,button:focus,input:focus,select:focus,textarea:focus{
+  outline:3px solid rgba(110,140,255,.45); outline-offset:2px
+}
+
+/* === LAYOUT: Container & Grid === */
+.container{max-width:1180px;margin:0 auto;padding:24px}
+main.grid{display:grid;gap:24px;padding-top:16px;grid-template-columns:1.75fr 1fr;align-items:start}
+@media (max-width:960px){main.grid{grid-template-columns:1fr}}
+
+/* === COMPONENT: Header === */
+header.app{
+  position:sticky; top:0; z-index:20;
+  background:linear-gradient(180deg, rgba(12,20,38,.9), rgba(12,20,38,.65));
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border)
+}
+.app-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 24px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-mark{
+  width:28px;height:28px;border-radius:8px;
+  background:linear-gradient(135deg,var(--brand),var(--brand-600));
+  box-shadow:0 6px 18px rgba(110,140,255,.45)
+}
+.brand h1{margin:0;font-size:18px;letter-spacing:.2px;color:#f1f4ff}
+.muted{color:var(--muted);font-size:13px}
+label { color:#dfe6ff; }
+.hint, .muted { color: var(--muted); }
+
+/* === COMPONENT: Hero === */
+.hero{
+  background:
+    radial-gradient(900px 340px at 72% -40%, rgba(110,140,255,.20), transparent 60%),
+    linear-gradient(180deg, rgba(20,28,48,.85), rgba(12,20,38,.80));
+  border:1px solid var(--border);
+  border-radius:20px; box-shadow:var(--shadow); padding:36px 28px; margin-top:18px;
+  display:grid; gap:12px; align-items:center
+}
+.eyebrow{font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:#bfc9ff; font-weight:900}
+.hero h2{margin:0; font-size:30px; line-height:1.15; letter-spacing:-.3px; color:#f6f8ff}
+.hero p{margin:0; color:var(--muted); font-size:15px}
+.hero .cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:10px}
+@media (min-width:900px){
+  .hero{grid-template-columns:1.3fr .7fr}
+  .hero-visual{
+    min-height:140px; border-left:1px solid var(--border); padding-left:24px; display:grid; align-content:center; gap:12px
+  }
+}
+
+/* === COMPONENT: Buttons === */
+.btn{
+  appearance:none; border:1px solid var(--border); background:transparent; color:var(--ink);
+  border-radius:10px; padding:10px 14px; font-weight:800; cursor:pointer
+}
+.btn.primary{background:var(--brand); color:#0b0f1a; border-color:transparent}
+.btn.primary:hover{background:var(--brand-600)}
+.btn:hover{border-color:#31405a}
+.btn.outline{background:transparent;border-color:#34455f}
+header .btn{ border-color:#2a3a5a; }
+header .btn:hover{ border-color:#3a4c73; }
+
+/* === COMPONENT: Pills/Badges === */
+.pill{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;font-size:11.5px;border:1px solid var(--border);
+  font-weight:900; letter-spacing:.06em; text-transform:uppercase; background:#0b1220; color:#c8d2f0
+}
+.pill.success{background:rgba(52,211,153,.10);color:#34d399;border-color:rgba(52,211,153,.35)}
+.pill.warn{background:rgba(245,158,11,.10);color:#f59e0b;border-color:rgba(245,158,11,.35)}
+.pill.error{background:rgba(239,68,68,.10);color:#ef4444;border-color:rgba(239,68,68,.35)}
+
+/* === COMPONENT: Form Fields === */
+.field{display:grid;gap:6px}
+.fields{display:grid;gap:14px}
+.row-2{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media (max-width:720px){.row-2{grid-template-columns:1fr}}
+
+/* === COMPONENT: Inputs & Selects === */
+input[type="number"],input[type="text"],input[type="date"],select{
+  background: var(--field-bg);
+  color: var(--ink);
+  border: 1px solid var(--field-border);
+  border-radius: 12px;
+  padding: 12px 12px;
+  height: 44px;
+  outline: none;
+  transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+input[type="number"]:hover,
+input[type="text"]:hover,
+input[type="date"]:hover,
+select:hover{
+  background: var(--field-bg-hover);
+  border-color: var(--border);
+}
+input[type="number"]:focus,
+input[type="text"]:focus,
+input[type="date"]:focus,
+select:focus{
+  border-color: var(--field-focus);
+  box-shadow: 0 0 0 3px rgba(110,140,255,.20);
+}
+input::placeholder{ color:#7d89a3; }
+select{
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  padding-right: 36px;
+  background-image:
+    url("data:image/svg+xml;utf8,\
+      <svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239fb0d8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>\
+        <polyline points='6 9 12 15 18 9'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 14px;
+}
+select::-ms-expand{ display:none; }
+@supports (-moz-appearance:none){
+  select{ padding-right: 40px; }
+}
+input[type="date"]{
+  color: var(--ink) !important;
+  -webkit-text-fill-color: var(--ink) !important;
+  caret-color: var(--ink);
+}
+input[type="date"]::-webkit-datetime-edit,
+input[type="date"]::-webkit-datetime-edit-text,
+input[type="date"]::-webkit-datetime-edit-month-field,
+input[type="date"]::-webkit-datetime-edit-day-field,
+input[type="date"]::-webkit-datetime-edit-year-field{
+  color: var(--ink) !important;
+}
+
+/* === COMPONENT: Panels/Cards === */
+.panel{
+  background:linear-gradient(180deg,#0f172a,#0c1426);
+  border:1px solid var(--border); border-radius:16px; box-shadow:var(--shadow); align-self:start
+}
+.panel .content{padding:24px}
+.right-card{border-radius:14px}
+.summary{position:sticky;top:86px}
+
+/* === COMPONENT: Accordion/Details === */
+details.panel > summary{
+  list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between;
+  gap:12px; padding:18px 0; line-height:1.25; font-weight:900; color:#f1f4ff
+}
+details.panel summary::-webkit-details-marker{display:none}
+details.panel.right-card .content{
+  padding: 18px 22px;
+}
+aside[aria-label="Readiness Summary"] details.panel.right-card > summary{
+  padding: 20px 28px !important;
+}
+aside[aria-label="Readiness Summary"] details.panel.right-card .content{
+  padding: 22px 28px 24px !important;
+}
+aside[aria-label="Readiness Summary"] details.panel.right-card + details.panel.right-card{
+  margin-top: 12px;
+}
+
+/* === COMPONENT: Criteria Lists === */
+.criteria-list{display:grid;gap:14px}
+.criteria-item{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  border:1px solid var(--border); border-radius:12px; padding:16px 18px;
+  background:linear-gradient(180deg,#0e1628,#0a1222)
+}
+.criteria-item span{color:#d6def7}
+#counts-O1A,#counts-EB1A,#counts-EB2NIW,#counts-H1B{font-weight:800;color:#9fb0d8}
+
+/* === COMPONENT: Sections === */
+.section + .section{margin-top:18px}
+.section h2{
+  font-size:12.5px; margin:0 0 8px 0; letter-spacing:.14em; text-transform:uppercase; color:#bfc9ff; font-weight:900
+}
+.section p.desc{margin:0 0 12px 0;color:var(--muted);font-size:13px}
+
+/* === COMPONENT: Hero Stats === */
+.hero-stat{
+  display:flex; align-items:center; gap:12px; padding:10px 12px;
+  background:linear-gradient(180deg,#0f172a,#0c1426); border:1px solid var(--border);
+  border-radius:12px; box-shadow:0 8px 28px rgba(0,0,0,.28)
+}
+.hero-dot{width:10px;height:10px;border-radius:999px;background:var(--brand); box-shadow:0 0 16px rgba(110,140,255,.65)}
+.hero-stat strong{font-size:14px; color:#e9edff}
+.hero-stat span{font-size:12px;color:var(--muted)}
+
+/* === COMPONENT: Button Groups === */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap}
+.side-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+/* === COMPONENT: Loading States === */
+.loading {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--border);
+  border-top-color: var(--brand);
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.ai-probability {
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--brand);
+}
+

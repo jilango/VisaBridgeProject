@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>VisaBridge: Rule-based Visa Readiness</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <!-- Header: ONLY Get Started, Reset, Load Demo -->
+  <header class="app" role="banner">
+    <div class="app-inner container">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <h1>VisaBridge</h1>
+      </div>
+      <div class="toolbar" role="group" aria-label="Actions">
+        <button class="btn primary" id="getStartedBtnHeader">Get Started</button>
+        <button class="btn" id="resetBtnHeader">Reset</button>
+        <button class="btn" id="loadDemoBtnHeader">Load Demo</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Hero -->
+    <section class="hero" aria-label="Hero">
+      <div>
+        <div class="eyebrow">VisaBridge</div>
+        <h2>Get Your Visa Eligibility Snapshot in a Snap</h2>
+        <p>Deterministic, rule-based readiness checks for O-1A, EB-1A, EB-2 NIW, and H-1B - in minutes. This is not legal advice, This is a demo project.</p>
+        <div class="cta">
+          <button class="btn primary" id="getStartedBtn">Get Started</button>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-stat"><div class="hero-dot"></div><div><strong>No Guesswork</strong><br><span>Live scoring per track</span></div></div>
+        <div class="hero-stat"><div class="hero-dot"></div><div><strong>Built for The Future</strong><br><span>AI-friendly JSON export for LLMs</span></div></div>
+        <div class="hero-stat"><div class="hero-dot"></div><div><strong>Fast Evaluation</strong><br><span>Attorney Support Made Easier</span></div></div>
+      </div>
+    </section>
+
+    <main class="grid" role="main" id="main">
+      <!-- LEFT: Form -->
+      <div class="panel" aria-labelledby="form-title">
+        <div class="content">
+          <form id="form">
+            <!-- Profile & Dates -->
+            <section class="section" aria-label="Profile & Dates">
+              <h2 id="form-title">Profile & Dates</h2>
+              <p class="desc">Basic context to anchor evaluation.</p>
+              <div class="fields row-2">
+                <div class="field">
+                  <label for="optStart">OPT Start</label>
+                  <input id="optStart" name="optStart" type="date" />
+                  <div class="hint">YYYY-MM-DD</div>
+                </div>
+                <div class="field">
+                  <label for="optEnd">OPT End</label>
+                  <input id="optEnd" name="optEnd" type="date" />
+                  <div class="hint">YYYY-MM-DD</div>
+                </div>
+                <div class="field">
+                  <label for="stemEligible">STEM Extension Eligible</label>
+                  <select id="stemEligible" name="stemEligible">
+                    <option value="no">No</option>
+                    <option value="yes">Yes</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="hasMastersOrPhD">Highest Degree ≥ Master's</label>
+                  <select id="hasMastersOrPhD" name="hasMastersOrPhD">
+                    <option value="no">No</option>
+                    <option value="yes">Yes</option>
+                  </select>
+                </div>
+              </div>
+            </section>
+
+            <!-- H-1B Fit -->
+            <section class="section" aria-label="H-1B Fit">
+              <h2>H-1B Fit</h2>
+              <p class="desc">Degree/role alignment and employer sponsorship.</p>
+              <div class="fields row-2">
+                <div class="field">
+                  <label for="degreeMajorMatch">Degree Matches Role</label>
+                  <select id="degreeMajorMatch" name="degreeMajorMatch">
+                    <option value="no">No</option>
+                    <option value="yes" selected>Yes</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="roleIsSpecialty">Specialty Occupation Role</label>
+                  <select id="roleIsSpecialty" name="roleIsSpecialty">
+                    <option value="no">No</option>
+                    <option value="yes" selected>Yes</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="employerSponsorship">Employer Will Sponsor</label>
+                  <select id="employerSponsorship" name="employerSponsorship">
+                    <option value="no" selected>No</option>
+                    <option value="yes">Yes</option>
+                  </select>
+                </div>
+              </div>
+            </section>
+
+            <!-- Publications & Recognition -->
+            <section class="section" aria-label="Publications & Recognition">
+              <h2>Publications & Recognition</h2>
+              <p class="desc">Signals for O-1A / EB-1A and supports NIW.</p>
+              <div class="fields row-2">
+                <div class="field"><label for="papers">Peer-reviewed Papers</label><input id="papers" type="number" min="0" value="0" /></div>
+                <div class="field"><label for="citations">Google Scholar Citations</label><input id="citations" type="number" min="0" value="0" /></div>
+                <div class="field"><label for="patents">Patents Granted</label><input id="patents" type="number" min="0" value="0" /></div>
+                <div class="field"><label for="intlAwards">International Awards</label><input id="intlAwards" type="number" min="0" value="0" /></div>
+                <div class="field"><label for="natAwards">National Awards</label><input id="natAwards" type="number" min="0" value="0" /></div>
+                <div class="field"><label for="majorMedia">Major Media Mentions</label><input id="majorMedia" type="number" min="0" value="0" /></div>
+                <div class="field"><label for="peerReview">Judging / Peer Review Invites</label><input id="peerReview" type="number" min="0" value="0" /></div>
+                <div class="field"><label for="selectiveMemberships">Selective Memberships</label><input id="selectiveMemberships" type="number" min="0" value="0" /></div>
+              </div>
+            </section>
+
+            <!-- Roles & Org Stature -->
+            <section class="section" aria-label="Roles & Organization Stature">
+              <h2>Roles & Organization Stature</h2>
+              <p class="desc">Supports critical role and compensation prongs.</p>
+              <div class="fields row-2">
+                <div class="field"><label for="leadRoles">Leadership / Critical Roles Held</label><input id="leadRoles" type="number" min="0" value="0" /></div>
+                <div class="field">
+                  <label for="companyRep">Employer Reputation Level</label>
+                  <select id="companyRep">
+                    <option value="local">Local</option>
+                    <option value="regional" selected>Regional</option>
+                    <option value="national">National</option>
+                    <option value="international">International</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="salaryPercentile">Compensation Percentile (approx)</label>
+                  <input id="salaryPercentile" type="number" min="0" max="100" value="50" />
+                  <div class="hint">Enter 0–100 (≥ 90 supports salary criterion)</div>
+                </div>
+              </div>
+            </section>
+
+            <!-- NIW specifics -->
+            <section class="section" aria-label="NIW Signals">
+              <h2>EB-2 NIW Signals</h2>
+              <p class="desc">Used for National Interest Waiver track.</p>
+              <div class="fields row-2">
+                <div class="field">
+                  <label for="endeavorImpact">Endeavor Impact Level</label>
+                  <select id="endeavorImpact">
+                    <option value="0">Local</option>
+                    <option value="1" selected>Regional</option>
+                    <option value="2">National</option>
+                    <option value="3">International</option>
+                  </select>
+                </div>
+                <div class="field"><label for="recommendationLetters">Recommendation Letters</label><input id="recommendationLetters" type="number" min="0" value="0" /></div>
+                <div class="field"><label for="teamLeadLetters">Team Lead / Executive Letters</label><input id="teamLeadLetters" type="number" min="0" value="0" /></div>
+                <div class="field"><label for="grants">Grants Won</label><input id="grants" type="number" min="0" value="0" /></div>
+              </div>
+            </section>
+          </form>
+        </div>
+      </div>
+
+      <!-- RIGHT: Snapshot -->
+      <aside class="panel summary" aria-label="Readiness Summary">
+        <div class="content">
+          <div class="eyebrow">Readiness</div>
+          <h2 style="margin:6px 0 6px 0;font-size:22px;letter-spacing:-.2px;color:#f1f4ff">Snapshot</h2>
+          <p class="muted" style="margin-top:0">Deterministic, transparent scoring by visa track. Click to expand.</p>
+
+          <details class="panel right-card" id="card-O1A" open>
+            <summary>
+              <span>
+                <strong>O-1A · Extraordinary Ability</strong><br />
+                <span class="muted" style="font-weight:400">Meet 3+ criteria with strong evidence.</span>
+              </span>
+              <span class="pill" id="pill-O1A">Early</span>
+            </summary>
+            <div class="content">
+              <div class="criteria-list" id="list-O1A"></div>
+              <div class="muted" id="counts-O1A" style="margin-top:8px;font-size:12px"></div>
+            </div>
+          </details>
+
+          <details class="panel right-card" id="card-EB1A">
+            <summary>
+              <span>
+                <strong>EB-1A · Extraordinary Ability (Immigrant)</strong><br />
+                <span class="muted" style="font-weight:400">Sustained acclaim; typically 3+ criteria.</span>
+              </span>
+              <span class="pill" id="pill-EB1A">Early</span>
+            </summary>
+            <div class="content">
+              <div class="criteria-list" id="list-EB1A"></div>
+              <div class="muted" id="counts-EB1A" style="margin-top:8px;font-size:12px"></div>
+            </div>
+          </details>
+
+          <details class="panel right-card" id="card-EB2NIW">
+            <summary>
+              <span>
+                <strong>EB-2 NIW · National Interest Waiver</strong><br />
+                <span class="muted" style="font-weight:400">Advanced degree; national importance; well-positioned.</span>
+              </span>
+              <span class="pill" id="pill-EB2NIW">Early</span>
+            </summary>
+            <div class="content">
+              <div class="criteria-list" id="list-EB2NIW"></div>
+              <div class="muted" id="counts-EB2NIW" style="margin-top:8px;font-size:12px"></div>
+            </div>
+          </details>
+
+          <details class="panel right-card" id="card-H1B">
+            <summary>
+              <span>
+                <strong>H-1B · Specialty Occupation</strong><br />
+                <span class="muted" style="font-weight:400">Degree match + specialty role + employer sponsorship.</span>
+              </span>
+              <span class="pill" id="pill-H1B">Early</span>
+            </summary>
+            <div class="content">
+              <div class="criteria-list" id="list-H1B"></div>
+              <div class="muted" id="counts-H1B" style="margin-top:8px;font-size:12px"></div>
+            </div>
+          </details>
+
+          <div class="side-actions">
+            <button class="btn primary" id="exportBtn2">Export JSON Brief</button>
+            <button class="btn outline" id="resetBtn2">Reset</button>
+            <button class="btn" id="loadDemoBtn3">Load Demo</button>
+          </div>
+          <div class="muted" style="margin-top:12px">Tip: share the JSON with an attorney for review.</div>
+        </div>
+      </aside>
+
+      <!-- AI-Powered Analysis (new section) -->
+      <aside class="panel summary" aria-label="AI Analysis" style="margin-top: 24px;">
+        <div class="content">
+          <div class="eyebrow">AI Analysis</div>
+          <h2 style="margin:6px 0 6px 0;font-size:22px;letter-spacing:-.2px;color:#f1f4ff">
+            Intelligent Recommendations
+          </h2>
+          <p class="muted" style="margin-top:0">
+            Get AI-powered visa path analysis with probability scores and personalized insights.
+          </p>
+          
+          <button class="btn primary" id="analyzeBtn" style="margin-top: 16px; width: 100%;">
+            Analyze with AI
+          </button>
+          
+          <div id="ai-results" style="display: none; margin-top: 20px;">
+            <!-- Results will be injected here -->
+          </div>
+
+          <details class="panel right-card" id="ai-reasoning-card" style="margin-top: 12px;">
+            <summary>
+              <span>
+                <strong>Personalized Guidance</strong><br />
+                <span class="muted" style="font-weight:400">Your personalized visa journey roadmap</span>
+              </span>
+            </summary>
+            <div class="content">
+              <div id="reasoning-content"></div>
+            </div>
+          </details>
+
+          <details class="panel right-card" id="lawyer-summary-card" style="margin-top: 12px;">
+            <summary>
+              <span>
+                <strong>Attorney Brief</strong><br />
+                <span class="muted" style="font-weight:400">Detailed legal analysis for review</span>
+              </span>
+            </summary>
+            <div class="content">
+              <div id="lawyer-summary-content"></div>
+              <button class="btn outline" id="downloadBriefBtn" style="margin-top: 16px;">
+                Download PDF Brief
+              </button>
+            </div>
+          </details>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="assets/js/components.js"></script>
+  <script src="assets/js/form-config.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/api-client.js"></script>
+  <script src="assets/js/ui-handler.js"></script>
+  <script>
+    // AI Integration - wait for all scripts to load
+    window.addEventListener("DOMContentLoaded", () => {
+      // Wait a bit to ensure all functions are available
+      setTimeout(() => {
+        const analyzeBtn = document.getElementById("analyzeBtn");
+        const downloadBriefBtn = document.getElementById("downloadBriefBtn");
+        let currentAIResults = null;
+
+        if (analyzeBtn) {
+          analyzeBtn.addEventListener("click", async () => {
+            try {
+              const originalText = analyzeBtn.textContent;
+              showLoading("analyzeBtn");
+              
+              if (typeof getRuleBasedEvaluation !== 'function') {
+                throw new Error("Rule-based evaluation function not available");
+              }
+              
+              const { profile, tracks } = getRuleBasedEvaluation();
+              const aiResults = await analyzeVisaPaths(profile, tracks);
+              currentAIResults = aiResults;
+              
+              renderAIAnalysis(aiResults);
+              hideLoading("analyzeBtn", originalText);
+
+              // Auto-trigger Phase 2 if primary recommendation exists
+              if (aiResults.primaryRecommendation) {
+                const primary = aiResults.recommendations.find(r => r.visa === aiResults.primaryRecommendation);
+                if (primary) {
+                  try {
+                    const reasoning = await getPersonalizedReasoning(profile, primary.visa, primary.probability);
+                    renderPersonalizedReasoning(reasoning.reasoning || reasoning.text || reasoning);
+                  } catch (err) {
+                    console.error("Failed to get personalized reasoning:", err);
+                  }
+                }
+              }
+            } catch (error) {
+              hideLoading("analyzeBtn", "Analyze with AI");
+              showError("Failed to analyze. Please check your connection and try again.");
+              console.error("Analysis error:", error);
+            }
+          });
+        }
+
+        if (downloadBriefBtn) {
+          downloadBriefBtn.addEventListener("click", async () => {
+            try {
+              const originalText = downloadBriefBtn.textContent;
+              downloadBriefBtn.disabled = true;
+              downloadBriefBtn.textContent = "Generating...";
+              
+              if (typeof getRuleBasedEvaluation !== 'function') {
+                throw new Error("Rule-based evaluation function not available");
+              }
+              
+              const { profile, tracks } = getRuleBasedEvaluation();
+              const summary = await getLawyerSummary(profile, tracks, currentAIResults);
+              const summaryText = summary.summary || summary.text || summary;
+              
+              // Create downloadable text file
+              const blob = new Blob([summaryText], { type: "text/plain" });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement("a");
+              a.href = url;
+              a.download = `visabridge_attorney_brief_${Date.now()}.txt`;
+              a.click();
+              URL.revokeObjectURL(url);
+              
+              downloadBriefBtn.disabled = false;
+              downloadBriefBtn.textContent = originalText;
+            } catch (error) {
+              downloadBriefBtn.disabled = false;
+              downloadBriefBtn.textContent = "Download PDF Brief";
+              alert("Failed to generate brief. Please try again.");
+              console.error("Brief generation error:", error);
+            }
+          });
+        }
+      }, 100);
+    });
+  </script>
+</body>
+</html>
+
